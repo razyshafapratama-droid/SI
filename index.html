@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Razy Shafa Pratama — Profil</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================
+       Variables & Base
+       ========================= */
+    :root{
+      --bg-1: #0f0c29;
+      --bg-2: #302b63;
+      --neon-a: #6EE7FF;
+      --neon-b: #9D7CFF;
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.04);
+      --text: #EAEAF2;
+      --muted: #bfc0d6;
+      --glass-border: rgba(255,255,255,0.08);
+      --accent-shadow: 0 6px 30px rgba(125, 87, 255, 0.12);
+      --blur: 10px;
+      --transition: 400ms cubic-bezier(.2,.9,.2,1);
+      --glass-radius: 16px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      color:var(--text);
+      background: linear-gradient(135deg,var(--bg-1) 0%, var(--bg-2) 100%);
+      overflow:hidden;
+    }
+
+    /* Fullscreen container */
+    .stage {
+      position:relative;
+      height:100vh;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    /* moving gradient overlay for subtle motion */
+    .moving-gradient{
+      position:absolute;
+      inset: -20%;
+      background: radial-gradient(600px 400px at 10% 10%, rgba(110,231,255,0.06), transparent 8%),
+                  radial-gradient(500px 300px at 90% 90%, rgba(157,124,255,0.06), transparent 8%);
+      filter: blur(60px);
+      animation: gradientShift 20s linear infinite;
+      pointer-events:none;
+      z-index:0;
+    }
+    @keyframes gradientShift{
+      0%{transform:translate(0,0) rotate(0)}
+      50%{transform:translate(6%, -4%) rotate(90deg)}
+      100%{transform:translate(0,0) rotate(360deg)}
+    }
+
+    /* Particle canvas sits behind content */
+    #particle-canvas{
+      position:absolute;
+      inset:0;
+      z-index:0;
+    }
+
+    /* Glass panel in center */
+    .card {
+      position:relative;
+      z-index:2;
+      width:min(880px, 94%);
+      height:min(680px, 94vh);
+      border-radius: calc(var(--glass-radius) + 8px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);
+      box-shadow: var(--accent-shadow);
+      backdrop-filter: blur(var(--blur));
+      display:grid;
+      grid-template-columns: 1fr 420px 1fr;
+      grid-template-rows: 1fr;
+      align-items:center;
+      gap:20px;
+      padding:28px;
+      overflow:hidden;
+    }
+
+    /* Central column (cat + intro) */
+    .center-col{
+      grid-column: 2 / 3;
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+      transform:translateY(0);
+    }
+
+    /* Typing name */
+    .name {
+      font-size:clamp(20px,4vw,36px);
+      font-weight:700;
+      color:var(--text);
+      letter-spacing:0.6px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      justify-content:center;
+    }
+    .name .typed {
+      color:transparent;
+      background: linear-gradient(90deg,var(--neon-a),var(--neon-b));
+      -webkit-background-clip:text;
+      background-clip:text;
+      font-weight:800;
+      font-size:inherit;
+      letter-spacing:0.6px;
+    }
+    .type-cursor{
+      width:2px;
+      height:1.1em;
+      background:var(--neon-a);
+      margin-left:8px;
+      animation: blink 900ms steps(2) infinite;
+      border-radius:2px;
+    }
+    @keyframes blink{50%{opacity:0}}
+
+    /* subtitle */
+    .subtitle{
+      color:var(--muted);
+      font-weight:400;
+      max-width:600px;
+      font-size:clamp(13px,2.2vw,16px);
+      line-height:1.5;
+    }
+
+    /* cute cat illustration */
+    .cat-wrap{
+      margin-top:6px;
+      width:240px;
+      height:240px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      transform-origin:center;
+      pointer-events:auto;
+    }
+
+    /* cat floating animation */
+    .cat {
+      width:80%;
+      height:80%;
+      animation: float 5.6s ease-in-out infinite, rotateSlow 18s linear infinite;
+      transition: transform var(--transition);
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,0.35));
+      cursor:default;
+    }
+    @keyframes float{
+      0%{transform:translateY(0) rotate(0)}
+      25%{transform:translateY(-12px) rotate(-2deg)}
+      50%{transform:translateY(0) rotate(0)}
+      75%{transform:translateY(8px) rotate(2deg)}
+      100%{transform:translateY(0) rotate(0)}
+    }
+    @keyframes rotateSlow{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+
+    /* Left & right nav boxes */
+    .nav-side{
+      grid-column: 1 / 2;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-items:flex-end;
+      justify-content:center;
+      pointer-events:auto;
+    }
+    .nav-side.right{
+      grid-column: 3 / 4;
+      align-items:flex-start;
+    }
+
+    .nav-item{
+      width:120px;
+      height:56px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.06);
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px;
+      justify-content:center;
+      color:var(--text);
+      cursor:pointer;
+      transition:transform var(--transition), box-shadow var(--transition), background var(--transition);
+      box-shadow:0 8px 30px rgba(0,0,0,0.45);
+      backdrop-filter: blur(8px);
+      position:relative;
+      overflow:visible;
+    }
+    .nav-item svg{width:20px;height:20px;filter:drop-shadow(0 6px 18px rgba(0,0,0,0.4))}
+    .nav-item .label{font-size:13px;font-weight:600;color:var(--muted)}
+
+    /* Hover glow + bounce */
+    .nav-item:hover{
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 18px 60px rgba(118, 86, 255, 0.14), 0 2px 8px rgba(110,231,255,0.06);
+      border-color: rgba(150,120,255,0.22);
+    }
+    .nav-item::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:12px;
+      box-shadow: 0 0 24px rgba(110,231,255,0.06);
+      pointer-events:none;
+      opacity:0;
+      transition:opacity 300ms;
+    }
+    .nav-item:hover::after{opacity:1}
+
+    /* Different click effects via classes */
+    .nav-item.effect-pop:active{ transform: translateY(-2px) scale(.96) rotate(-1deg); }
+    .nav-item.effect-pulse:active{ animation: pulseClick 600ms ease; }
+    .nav-item.effect-spin:active{ transform: rotate(12deg) scale(1.03); }
+    .nav-item.effect-spark:active{ box-shadow:0 20px 80px rgba(110,231,255,0.22); transform: translateY(-6px) scale(1.04); }
+    @keyframes pulseClick{0%{transform:scale(1)}50%{transform:scale(0.92)}100%{transform:scale(1)}}
+
+    /* content panels that reveal when clicking navigation */
+    .panel {
+      position:absolute;
+      bottom:22px;
+      left:50%;
+      transform:translateX(-50%) translateY(10vh);
+      width:min(920px,92%);
+      max-width:920px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.05);
+      border-radius:14px;
+      padding:18px;
+      backdrop-filter: blur(10px);
+      color:var(--muted);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity 600ms var(--transition), transform 600ms var(--transition);
+      z-index:3;
+    }
+    .panel.show{
+      opacity:1;
+      pointer-events:auto;
+      transform:translateX(-50%) translateY(0);
+    }
+
+    .panel h3{margin:0;color:var(--neon-a);font-size:14px}
+    .panel p{margin:8px 0 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+
+    /* Portfolio cards */
+    .portfolio-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top:8px;
+    }
+    .card-item{
+      width:220px;
+      border-radius:12px;
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 10px 30px rgba(0,0,0,0.5);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .card-item img{
+      width:100%;
+      height:140px;
+      object-fit:cover;
+      display:block;
+      transition: transform 500ms ease;
+    }
+    .card-item:hover{
+      transform:translateY(-10px);
+      box-shadow:0 28px 80px rgba(118, 86, 255, 0.12);
+    }
+    .card-item:hover img{ transform:scale(1.06) }
+    .card-item .meta{ padding:12px; color:var(--muted); font-size:13px }
+    .card-item .meta h4{ margin:0 0 6px 0; color:var(--text); font-size:15px }
+
+    /* social & footer */
+    .socials{
+      display:flex;
+      gap:12px;
+      margin-top:12px;
+      justify-content:center;
+    }
+    .sbtn{
+      width:44px;height:44px;border-radius:10px;
+      display:inline-flex;align-items:center;justify-content:center;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);
+      transition:transform var(--transition), box-shadow var(--transition);
+    }
+    .sbtn:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(110,231,255,0.08) }
+
+    footer{
+      margin-top:18px; text-align:center; color:var(--muted); font-size:13px;
+    }
+
+    /* Loading overlay */
+    .loading{
+      position:fixed; inset:0; z-index:9999;
+      display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(180deg, rgba(3,3,6,0.9), rgba(2,2,8,0.6));
+      color:var(--text);
+      transition: opacity 700ms ease;
+      flex-direction:column; gap:14px;
+    }
+    .loader-ring{
+      width:88px;height:88px;border-radius:50%;
+      border:6px solid rgba(255,255,255,0.06);
+      border-top-color:var(--neon-a);
+      animation: spin 1s linear infinite;
+      box-shadow: 0 8px 30px rgba(110,231,255,0.06), 0 0 36px rgba(157,124,255,0.06);
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* dark mode toggle */
+    .top-right {
+      position:absolute; right:22px; top:22px; z-index:4;
+      display:flex; align-items:center; gap:10px;
+    }
+    .toggle{
+      width:44px;height:36px;border-radius:10px;padding:6px;display:flex;gap:6px;align-items:center;
+      background:var(--glass-2);border:1px solid rgba(255,255,255,0.04);
+      backdrop-filter:blur(8px); cursor:pointer;
+    }
+
+    /* Scroll reveal base */
+    .reveal {
+      opacity:0; transform: translateY(24px) scale(.995);
+      transition: opacity 700ms var(--transition), transform 700ms var(--transition);
+    }
+    .reveal.show { opacity:1; transform:translateY(0) scale(1); }
+
+    /* responsive */
+    @media (max-width:880px){
+      .card { grid-template-columns: 1fr; padding:16px; height:auto; min-height:100vh; }
+      .nav-side{ display:none }
+      .center-col{ grid-column:1/2 }
+      .panel{ left:8%; transform:translateX(0) translateY(4vh); width:84% }
+      .cat-wrap{ width:200px; height:200px }
+      .name{ font-size:20px }
+    }
+    @media (max-width:420px){
+      .card { padding:14px }
+      .cat-wrap{ width:160px; height:160px }
+      .card-item{ width:160px }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING -->
+  <div class="loading" id="loading">
+    <div class="loader-ring" aria-hidden="true"></div>
+    <div style="color:var(--muted)">Memuat situs...</div>
+  </div>
+
+  <div class="stage">
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="moving-gradient" aria-hidden="true"></div>
+
+    <!-- top-right controls -->
+    <div class="top-right">
+      <div class="toggle" id="modeToggle" title="Toggle Dark/Light" role="button" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="url(#g1)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <defs><linearGradient id="g1"><stop offset="0" stop-color="#6EE7FF"/><stop offset="1" stop-color="#9D7CFF"/></linearGradient></defs>
+        </svg>
+      </div>
+    </div>
+
+    <!-- main glass card -->
+    <main class="card" role="main" aria-labelledby="main-title">
+      <!-- left nav -->
+      <div class="nav-side left reveal" style="align-items:flex-end;">
+        <div class="nav-item effect-pop" data-target="about" tabindex="0" role="button" aria-label="About">
+          <svg viewbox="0 0 24 24" fill="none"><path d="M12 12v.01" stroke="#9D7CFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 19a7 7 0 100-14 7 7 0 000 14z" stroke="#6EE7FF" stroke-width="1.6"/></svg>
+          <div class="label">About</div>
+        </div>
+
+        <div class="nav-item effect-pulse" data-target="portfolio" tabindex="0" role="button" aria-label="Portfolio">
+          <svg viewbox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="14" rx="2" stroke="#6EE7FF" stroke-width="1.6"/><path d="M7 7h10" stroke="#9D7CFF" stroke-width="1.6"/></svg>
+          <div class="label">Portfolio</div>
+        </div>
+      </div>
+
+      <!-- center -->
+      <section class="center-col">
+        <div class="name" id="main-title">
+          <div style="font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:2px">Halo, Saya</div>
+          <div class="typed" id="typed-name">Razy Shafa Pratama</div>
+          <div class="type-cursor" aria-hidden="true"></div>
+        </div>
+
+        <p class="subtitle reveal" style="max-width:680px">
+          Mahasiswa Universitas Komputama — Program Studi Sistem Informasi. Menggabungkan penguasaan teknologi dengan manajemen bisnis untuk menjawab tantangan era digital.
+        </p>
+
+        <!-- Cute cat SVG -->
+        <div class="cat-wrap reveal" id="catWrap" title="Kucing Lucu">
+          <!-- Simple stylized cat SVG -->
+          <svg class="cat" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="ng" x1="0" x2="1">
+                <stop offset="0" stop-color="#6EE7FF"/>
+                <stop offset="1" stop-color="#9D7CFF"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(0,0)">
+              <!-- tail -->
+              <path d="M160 120 Q180 100 170 80" fill="none" stroke="url(#ng)" stroke-width="7" stroke-linecap="round" opacity="0.18"/>
+              <!-- body -->
+              <ellipse cx="100" cy="120" rx="54" ry="46" fill="rgba(255,255,255,0.02)" stroke="url(#ng)" stroke-width="2" />
+              <!-- head -->
+              <circle cx="100" cy="70" r="36" fill="linearGradient" stroke="url(#ng)" stroke-width="2"/>
+              <!-- ears -->
+              <path d="M78 46 L66 28 L84 44" fill="rgba(110,231,255,0.03)" stroke="url(#ng)" stroke-width="2"/>
+              <path d="M122 46 L134 28 L116 44" fill="rgba(157,124,255,0.03)" stroke="url(#ng)" stroke-width="2"/>
+              <!-- eyes -->
+              <ellipse cx="90" cy="72" rx="6" ry="8" fill="#0b0b10"/>
+              <ellipse cx="110" cy="72" rx="6" ry="8" fill="#0b0b10"/>
+              <circle cx="106" cy="70" r="2.2" fill="#fff" opacity="0.9"/>
+              <circle cx="86" cy="70" r="2.2" fill="#fff" opacity="0.9"/>
+              <!-- nose & mouth -->
+              <path d="M100 82 Q98 86 100 86 Q102 86 100 82" fill="#9D7CFF" />
+              <path d="M94 88 Q100 92 106 88" stroke="rgba(110,231,255,0.14)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <!-- blush -->
+              <ellipse cx="78" cy="82" rx="6" ry="3.2" fill="rgba(157,124,255,0.06)"/>
+              <ellipse cx="122" cy="82" rx="6" ry="3.2" fill="rgba(110,231,255,0.06)"/>
+              <!-- paw -->
+              <circle cx="130" cy="145" r="8" fill="rgba(255,255,255,0.02)" stroke="url(#ng)" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;justify-content:center" class="reveal">
+          <a class="sbtn" href="mailto:razyshafapratama@gmail.com" title="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 8.4v7.2A3.4 3.4 0 006.4 19h11.2A3.4 3.4 0 0021 15.6V8.4" stroke="#9D7CFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 8.4L12 13l9-4.6" stroke="#6EE7FF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="sbtn" href="https://instagram.com/razyshafapratama" target="_blank" rel="noopener" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#6EE7FF" stroke-width="1.4"/><path d="M16 11.37A4 4 0 1112.63 8" stroke="#9D7CFF" stroke-width="1.4"/></svg>
+          </a>
+        </div>
+
+        <footer class="reveal">
+          <div style="margin-top:10px;color:var(--muted);font-size:13px">© 2026 Razy Shafa Pratama — All rights reserved.</div>
+        </footer>
+      </section>
+
+      <!-- right nav -->
+      <div class="nav-side right reveal">
+        <div class="nav-item effect-spin" data-target="education" tabindex="0" role="button" aria-label="Education">
+          <svg viewbox="0 0 24 24" fill="none"><path d="M12 3l8 4-8 4-8-4 8-4z" stroke="#6EE7FF" stroke-width="1.6"/><path d="M4 10v6a4 4 0 004 4h8a4 4 0 004-4v-6" stroke="#9D7CFF" stroke-width="1.6"/></svg>
+          <div class="label">Education</div>
+        </div>
+
+        <div class="nav-item effect-spark" data-target="contact" tabindex="0" role="button" aria-label="Contact">
+          <svg viewbox="0 0 24 24" fill="none"><path d="M21 10v6a2 2 0 01-2 2H8l-5 3V6a2 2 0 012-2h12" stroke="#9D7CFF" stroke-width="1.6"/></svg>
+          <div class="label">Contact</div>
+        </div>
+      </div>
+
+      <!-- info panel (shows content when nav clicked) -->
+      <div class="panel" id="infoPanel" aria-live="polite">
+        <h3 id="panelTitle">Welcome</h3>
+        <div id="panelContent">
+          <p>Tekan menu di sisi kiri/kanan untuk membuka detail: About, Portfolio, Education, Contact. Animasi dan transisi dikontrol menggunakan CSS & JavaScript.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- hidden content for sections (used for scroll reveal too) -->
+    <section id="about" style="display:none">
+      <h2>About</h2>
+      <p>
+        Halo saya Razy Shafa Pratama mahasiswa Universitas Komputama.
+        Program Studi Sistem Informasi — penguasaan teknologi yang dipadukan dengan manajemen bisnis untuk menjawab tantangan era digital.
+      </p>
+      <p><strong>Harapan & Tujuan:</strong> Harapan saya kuliah di Sistem Informasi Universitas Komputama adalah dapat menguasai keahlian teknis dan manajemen bisnis secara seimbang. Komitmen saya adalah menyelesaikan pendidikan tepat waktu.</p>
+
+      <p><strong>Data Diri:</strong>
+        <ul>
+          <li>Tempat Lahir: Kabupaten Cilacap</li>
+          <li>Tanggal Lahir: 22 Juli 2007</li>
+          <li>Asal Desa: Desa Jenang, Majenang</li>
+        </ul>
+      </p>
+    </section>
+
+    <section id="portfolio" style="display:none">
+      <h2>Portfolio</h2>
+      <div class="portfolio-grid">
+        <!-- IMPORTANT: Replace FILE_ID below with the actual file id from your Google Drive image.
+             How to get direct link: open image in Drive -> "Get link" -> copy id from URL (the long string after /d/ and before /view).
+             Then replace FILE_ID in the src below with that id:
+             https://drive.google.com/uc?export=view&id=FILE_ID
+         -->
+        <div class="card-item">
+          <img src="https://via.placeholder.com/400x300.png?text=Ganti+FILE_ID+Drive" alt="Portfolio Image" id="pf-img">
+          <div class="meta">
+            <h4>Foto Profil</h4>
+            <p>Foto profil yang diunggah — deskripsi singkat project atau foto dapat diletakkan di sini.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" style="display:none">
+      <h2>Education</h2>
+      <p>- 2013 - 2019 : SD Mulyasari 01</p>
+      <p>- 2019 - 2022 : SMP 2 Majenang</p>
+      <p>- 2022 - 2025 : SMK Diponegoro Majenang (Desain Komunikasi Visual)</p>
+    </section>
+
+    <section id="contact" style="display:none">
+      <h2>Contact</h2>
+      <p>Email: razyshafapratama@gmail.com</p>
+      <p>Instagram: @razyshafapratama</p>
+    </section>
+  </div>
+
+  <script>
+    /* =========================
+       Simple Utilities & State
+       ========================= */
+    const panel = document.getElementById('infoPanel');
+    const panelTitle = document.getElementById('panelTitle');
+    const panelContent = document.getElementById('panelContent');
+    const loading = document.getElementById('loading');
+
+    // content sources (from hidden sections)
+    const sections = {
+      about: document.getElementById('about').innerHTML,
+      portfolio: document.getElementById('portfolio').innerHTML,
+      education: document.getElementById('education').innerHTML,
+      contact: document.getElementById('contact').innerHTML
+    };
+
+    // Initialize: hide overlay after load
+    window.addEventListener('load', () => {
+      setTimeout(()=> {
+        loading.style.opacity = 0;
+        loading.style.pointerEvents = 'none';
+        setTimeout(()=> loading.remove(), 800);
+      }, 700);
+    });
+
+    /* =========================
+       NAV interactions
+       ========================= */
+    document.querySelectorAll('.nav-item').forEach(el=>{
+      el.addEventListener('click', (e)=>{
+        const target = el.dataset.target;
+        showPanel(target);
+        // add small feedback animation (randomize)
+        el.classList.add('clicked');
+        setTimeout(()=>el.classList.remove('clicked'), 600);
+      });
+      // keyboard accessibility
+      el.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.click();
+        }
+      });
+    });
+
+    function showPanel(name){
+      panelTitle.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+      // fill content; for portfolio we keep the grid markup
+      panelContent.innerHTML = sections[name] || '<p>Belum ada konten.</p>';
+      panel.classList.add('show');
+
+      // scroll reveal new items inside panel
+      observeReveals(panel);
+    }
+
+    // close panel if clicked outside (small UX)
+    document.addEventListener('click', (e)=>{
+      if(!panel.contains(e.target) && !e.target.closest('.nav-item')) {
+        panel.classList.remove('show');
+      }
+    });
+
+    /* =========================
+       Typing effect for name
+       ========================= */
+    const typedNameEl = document.getElementById('typed-name');
+    const fullName = typedNameEl.textContent.trim();
+    typedNameEl.textContent = '';
+    let t = 0;
+    function typeLoop(){
+      if(t <= fullName.length){
+        typedNameEl.textContent = fullName.slice(0,t);
+        t++;
+        setTimeout(typeLoop, 90 + Math.random()*30);
+      } else {
+        // pause then loop erase & retype
+        setTimeout(()=>{ eraseLoop() }, 1400);
+      }
+    }
+    function eraseLoop(){
+      if(t >= 0){
+        typedNameEl.textContent = fullName.slice(0,t);
+        t--;
+        setTimeout(eraseLoop, 30);
+      } else {
+        t = 0;
+        setTimeout(typeLoop, 300);
+      }
+    }
+    setTimeout(typeLoop, 600);
+
+    /* =========================
+       Particles (canvas)
+       ========================= */
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = innerWidth;
+    let h = canvas.height = innerHeight;
+    const num = Math.min(120, Math.floor((w*h)/14000));
+    const particles = [];
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+    class P {
+      constructor(){
+        this.x = rand(0,w);
+        this.y = rand(0,h);
+        this.r = rand(0.6,2.2);
+        this.vx = rand(-0.25,0.25);
+        this.vy = rand(-0.25,0.25);
+        this.alpha = rand(0.06,0.22);
+      }
+      step(){
+        this.x += this.vx;
+        this.y += this.vy;
+        if(this.x< -10) this.x = w+10;
+        if(this.x> w+10) this.x = -10;
+        if(this.y< -10) this.y = h+10;
+        if(this.y> h+10) this.y = -10;
+      }
+      draw(){
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(158,124,255,' + this.alpha + ')';
+        ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+    function initParticles(){
+      particles.length=0;
+      for(let i=0;i<num;i++) particles.push(new P());
+    }
+    function loop(){
+      ctx.clearRect(0,0,w,h);
+      // gradient tint
+      const g = ctx.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,'rgba(110,231,255,0.02)');
+      g.addColorStop(1,'rgba(157,124,255,0.02)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0,0,w,h);
+
+      particles.forEach(p=>{
+        p.step();
+        p.draw();
+      });
+      requestAnimationFrame(loop);
+    }
+    window.addEventListener('resize', ()=>{
+      w = canvas.width = innerWidth;
+      h = canvas.height = innerHeight;
+      initParticles();
+    });
+    initParticles();
+    loop();
+
+    /* =========================
+       Scroll reveal (IntersectionObserver)
+       ========================= */
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('show');
+      });
+    },{threshold:0.08});
+
+    function observeReveals(root=document){
+      root.querySelectorAll && root.querySelectorAll('.reveal').forEach(el=> revealObserver.observe(el));
+    }
+    observeReveals(document);
+
+    /* =========================
+       Hover interactions for cat
+       ========================= */
+    const catWrap = document.getElementById('catWrap');
+    catWrap.addEventListener('mouseenter', ()=> catWrap.querySelector('.cat').style.transform = 'scale(1.03)');
+    catWrap.addEventListener('mouseleave', ()=> catWrap.querySelector('.cat').style.transform = '');
+
+    /* =========================
+       Dark mode toggle (futuristic)
+       ========================= */
+    const modeToggle = document.getElementById('modeToggle');
+    let dark = true;
+    function applyTheme(){
+      if(dark){
+        document.documentElement.style.setProperty('--bg-1','#03020b');
+        document.documentElement.style.setProperty('--bg-2','#1a1133');
+        document.documentElement.style.setProperty('--text','#EEF2FF');
+        modeToggle.setAttribute('aria-pressed','true');
+      }else{
+        document.documentElement.style.setProperty('--bg-1','#f6f7fb');
+        document.documentElement.style.setProperty('--bg-2','#e9eef8');
+        document.documentElement.style.setProperty('--text','#0b1020');
+        modeToggle.setAttribute('aria-pressed','false');
+      }
+    }
+    modeToggle.addEventListener('click', ()=>{
+      dark = !dark;
+      applyTheme();
+    });
+    applyTheme();
+
+    /* =========================
+       Smooth scroll for panel in mobile
+       ========================= */
+    // (The nav triggers open panel; for deep linking, we also enable smooth scroll)
+    document.documentElement.style.scrollBehavior = 'smooth';
+
+    /* =========================
+       Reveal portfolio image instructions
+       ========================= */
+    // If you want to auto-load an image from Google Drive:
+    // 1) Open your image in Drive, click "Get link" -> copy the ID from the URL (between /d/ and /view).
+    // 2) Use: https://drive.google.com/uc?export=view&id=YOUR_FILE_ID
+    // Replace the placeholder src below programmatically if you have an ID variable.
+    (function setDrivePlaceholder(){
+      // Example: const fileId = 'PUT_YOUR_FILE_ID_HERE';
+      // document.getElementById('pf-img').src = 'https://drive.google.com/uc?export=view&id=' + fileId;
+      // For now we keep placeholder; replace manually or uncomment code above.
+    })();
+
+    /* =========================
+       Accessibility: keyboard close panel
+       ========================= */
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') panel.classList.remove('show');
+    });
+
+    /* =========================
+       Observers for nav-item moving animation (subtle)
+       ========================= */
+    // small float animation for nav items to make them "moving"
+    document.querySelectorAll('.nav-item').forEach((el,i)=>{
+      const amp = 5 + (i%3)*3;
+      el.animate([
+        { transform: 'translateY(0)' },
+        { transform: `translateY(-${amp}px)` },
+        { transform: 'translateY(0)' }
+      ], {
+        duration: 5000 + (i*300),
+        iterations: Infinity,
+        direction: 'alternate',
+        easing: 'ease-in-out'
+      });
+    });
+
+    /* =========================
+       Utility: ensure reveals inside panel are observed
+       ========================= */
+    panel.addEventListener('transitionend', (e)=>{
+      if(panel.classList.contains('show')) observeReveals(panel);
+    });
+
+    /* =========================
+       Optional: Touch feedback per-menu (different animations on click)
+       ========================= */
+    document.querySelectorAll('.nav-item').forEach((btn, idx)=>{
+      btn.addEventListener('click', ()=>{
+        // apply a one-off decorative animation class
+        const effects = ['pop','pulse','spin','spark'];
+        const ef = effects[idx % effects.length];
+        btn.classList.add('fx-'+ef);
+        setTimeout(()=> btn.classList.remove('fx-'+ef), 700);
+      });
+    });
+
+    /* =========================
+       Extra: reveal panel on hash link (deep link)
+       ========================= */
+    if(location.hash){
+      const h = location.hash.replace('#','');
+      if(sections[h]) showPanel(h);
+    }
+  </script>
+</body>
+</html>
